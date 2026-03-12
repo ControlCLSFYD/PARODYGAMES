@@ -1,0 +1,10 @@
+{
+  "name": "doom-parody",
+  "version": "0.1.0",
+  "description": "DOOM-style raycaster parody game (browser, vanilla JS ES modules)",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "start": "npx serve . -p 3000"
+  },
+  "type": "module"
+}

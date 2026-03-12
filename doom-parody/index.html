@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOOM Parody</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: monospace;
+    }
+    #wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #gameCanvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: none;
+    }
+    #overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,0.85);
+      color: #c00;
+      z-index: 10;
+    }
+    #overlay h1 {
+      font-size: 64px;
+      font-family: monospace;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      text-shadow: 4px 4px 0 #600, -2px -2px 0 #f44;
+      margin-bottom: 20px;
+    }
+    #overlay p {
+      color: #aaa;
+      font-size: 18px;
+      margin: 8px 0;
+    }
+    #overlay .start-btn {
+      margin-top: 30px;
+      padding: 14px 40px;
+      background: #8b0000;
+      color: #fff;
+      border: 3px solid #c00;
+      font-size: 22px;
+      font-family: monospace;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    #overlay .start-btn:hover { background: #c00; }
+    #deathScreen {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(100,0,0,0.7);
+      color: #f00;
+      z-index: 10;
+    }
+    #deathScreen h1 {
+      font-size: 72px;
+      font-family: monospace;
+      text-shadow: 4px 4px 0 #800;
+      animation: flicker 0.5s infinite alternate;
+    }
+    #winScreen {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,80,0.8);
+      color: #ff0;
+      z-index: 10;
+    }
+    #winScreen h1 {
+      font-size: 52px;
+      font-family: monospace;
+      text-shadow: 4px 4px 0 #440;
+    }
+    @keyframes flicker {
+      0% { opacity: 1; } 100% { opacity: 0.7; }
+    }
+    .restart-btn {
+      margin-top: 24px;
+      padding: 12px 36px;
+      background: #500;
+      color: #fff;
+      border: 2px solid #f00;
+      font-size: 18px;
+      font-family: monospace;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .restart-btn:hover { background: #900; }
+  </style>
+</head>
+<body>
+  <div id="wrapper">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="overlay">
+      <h1>DOOM</h1>
+      <p>WASD / Arrow Keys — Move &amp; Strafe</p>
+      <p>Mouse — Look &amp; Aim</p>
+      <p>Left Click / Space — Shoot</p>
+      <p>1, 2, 3 — Switch Weapons</p>
+      <p>Shift — Run</p>
+      <button class="start-btn" id="startBtn">CLICK TO START</button>
+    </div>
+
+    <div id="deathScreen">
+      <h1>YOU DIED</h1>
+      <p style="font-size:22px;color:#faa;margin-top:10px;">You are too young to die</p>
+      <button class="restart-btn" id="restartBtn">RESTART</button>
+    </div>
+
+    <div id="winScreen">
+      <h1>LEVEL COMPLETE!</h1>
+      <p style="font-size:22px;margin-top:10px;">All enemies eliminated.</p>
+      <button class="restart-btn" id="winRestartBtn" style="border-color:#ff0;background:#440;">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
